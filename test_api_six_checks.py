@@ -45,3 +45,21 @@ def test_6_error_bodies_are_useful(base_url, auth):
     assert missing.json()["error"] == "not_found" and "9999" in missing.json()["message"]
     bad = requests.post(f"{base_url}/users", json={"name": ""}, headers=auth, timeout=5)
     assert bad.status_code == 422 and bad.json()["error"] == "validation"
+
+
+# Extra edge cases: the mock already handles these, so they are real checks, not placeholders.
+def test_extra_non_numeric_id_is_400_not_404(base_url):
+    r = requests.get(f"{base_url}/users/abc", timeout=5)
+    assert r.status_code == 400
+    assert r.json()["error"] == "invalid_id"
+
+
+def test_extra_malformed_json_is_400(base_url, auth):
+    r = requests.post(
+        f"{base_url}/users",
+        data="{not json",
+        headers={**auth, "Content-Type": "application/json"},
+        timeout=5,
+    )
+    assert r.status_code == 400
+    assert r.json()["error"] == "bad_json"
