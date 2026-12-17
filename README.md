@@ -18,7 +18,7 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-Last run (Python 3.x, pytest 9.1, requests 2.34): `6 passed in 0.58s`.
+Last run (Python 3.x, pytest 9.1, requests 2.34): `8 passed in 0.62s`.
 
 ## Notes
 
